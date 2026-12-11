@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <meta name="theme-color" content="#087b50">
+  <title>ایران بات | مینی‌اپ</title>
+  <script src="https://tapi.bale.ai/miniapp.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    :root{--bg:#f4f8f6;--card:#fff;--text:#14231d;--muted:#6b7b73;--line:#e4ece7;--green:#087b50;--green2:#10a36a;--blue:#2879db;--purple:#8052cf;--orange:#e77b25;--pink:#d84d89;--teal:#07999a;--gold:#bd8a19;--shadow:0 12px 30px #143c2910}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,"Vazirmatn",sans-serif}
+    button,input,textarea,select{font:inherit}button{border:0;cursor:pointer}
+    .app{max-width:760px;margin:auto;padding:16px 14px 90px}
+    .hero{background:linear-gradient(130deg,#056b45,#0ba66b 65%,#20b77b);color:white;border-radius:25px;padding:20px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+    .hero:after{content:"";position:absolute;width:170px;height:170px;border:24px solid #ffffff15;border-radius:50%;left:-55px;top:-75px}
+    .top{display:flex;justify-content:space-between;align-items:center;gap:12px;position:relative;z-index:1}
+    .brand{font-size:23px;font-weight:900}.sub{opacity:.9;font-size:13px;margin-top:7px}.avatar{width:48px;height:48px;border-radius:16px;background:#ffffff25;display:grid;place-items:center;font-size:26px}
+    .userline{margin-top:20px;background:#ffffff20;border:1px solid #ffffff35;padding:10px 12px;border-radius:14px;font-size:13px;display:flex;justify-content:space-between;gap:8px}
+    .section-title{font-size:16px;font-weight:900;margin:23px 2px 12px}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+    .tile{color:#fff;border-radius:18px;min-height:105px;padding:15px;text-align:right;box-shadow:var(--shadow);display:flex;flex-direction:column;justify-content:space-between;transition:transform .12s}
+    .tile:active,.action:active{transform:scale(.98)}.tile .ico{font-size:26px}.tile b{font-size:14px}.tile small{opacity:.9;font-size:11px;margin-top:5px}
+    .c-blue{background:linear-gradient(135deg,#236ac8,#4597f4)}.c-purple{background:linear-gradient(135deg,#7041bd,#a477ec)}.c-orange{background:linear-gradient(135deg,#d65e19,#f39a42)}.c-pink{background:linear-gradient(135deg,#bf3673,#eb75a7)}.c-teal{background:linear-gradient(135deg,#007d83,#16b9b0)}.c-gold{background:linear-gradient(135deg,#9b7010,#d8aa36)}.c-green{background:linear-gradient(135deg,#08754c,#19a86d)}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:var(--shadow);margin-top:12px}
+    .muted{color:var(--muted);font-size:12px;line-height:1.8}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+    .price{font-size:25px;font-weight:900;color:var(--green)}.pill{font-size:11px;background:#e6f8ef;color:#087b50;padding:6px 10px;border-radius:30px;font-weight:bold}
+    .action{background:var(--green);color:white;padding:13px 16px;border-radius:13px;font-weight:800;width:100%;margin-top:10px}
+    .secondary{background:#eaf4ef;color:#087b50}.input,textarea,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--text);outline:none;margin-top:8px}
+    textarea{min-height:100px;resize:vertical}.tool{display:none}.tool.active{display:block}
+    .back{background:#e8f2ed;color:#087b50;border-radius:12px;padding:9px 13px;font-weight:bold}
+    .preview{min-height:55px;background:var(--bg);border:1px dashed #b9cfc2;border-radius:13px;padding:12px;margin-top:10px;white-space:pre-wrap;overflow-wrap:anywhere}
+    .footer{position:fixed;bottom:0;left:0;right:0;background:#ffffffed;backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:10px max(14px,calc((100vw - 730px)/2));display:flex;justify-content:space-around;z-index:5}
+    .footer button{background:transparent;color:var(--muted);font-size:12px;display:grid;gap:4px;justify-items:center}.footer span{font-size:20px}
+    .premium{background:linear-gradient(135deg,#6640a9,#9b69df);color:white;border-radius:20px;padding:17px}
+    .premium .action{background:#fff;color:#7041bd}
+    .notice{font-size:12px;color:var(--muted);line-height:1.8;margin-top:10px}
+    canvas{max-width:100%;border-radius:12px;margin-top:10px}
+    .hide{display:none!important}
+    @media(min-width:600px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.app{padding-top:24px}}
+    @media(prefers-color-scheme:dark){body{--bg:#101a16;--card:#19251f;--text:#edf7f0;--muted:#a3b6aa;--line:#2a3a31}.footer{background:#17231eee}.secondary,.back{background:#253a2e;color:#a6e9c2}.input,textarea,select{background:#111c17;color:var(--text)}.preview{background:#111c17}}
+  </style>
+</head>
+<body>
+<div class="app">
+  <section id="home">
+    <div class="hero">
+      <div class="top"><div><div class="brand">🇮🇷 ایران بات</div><div class="sub">دستیار همه‌کاره تو 💚</div></div><div class="avatar">🤖</div></div>
+      <div class="userline"><span id="welcome">سلام! خوش اومدی 👋</span><span id="plan">رایگان</span></div>
+    </div>
+    <div class="section-title">🧰 ابزارهای ایران بات</div>
+    <div class="grid">
+      <button class="tile c-blue" onclick="openTool('font')"><span class="ico">🔤</span><div><b>فونت فارسی و انگلیسی</b><small>تغییر ظاهر و سبک متن</small></div></button>
+      <button class="tile c-purple" onclick="openTool('qr')"><span class="ico">🔳</span><div><b>ساخت QR Code</b><small>تبدیل متن و لینک به QR</small></div></button>
+      <button class="tile c-orange" onclick="openTool('bot')"><span class="ico">🤖</span><div><b>ساخت ربات</b><small>ابزار ویژه پریمیوم</small></div></button>
+      <button class="tile c-pink" onclick="openTool('braille')"><span class="ico">⠿</span><div><b>تصویر به بریل</b><small>تبدیل عکس به نقطه‌چین</small></div></button>
+      <button class="tile c-teal" onclick="openTool('editor')"><span class="ico">🖼️</span><div><b>ویرایشگر تصویر</b><small>متن، فیلتر و برش ساده</small></div></button>
+      <button class="tile c-gold" onclick="openTool('table')"><span class="ico">📊</span><div><b>جدول‌ساز</b><small>ساخت و کپی جدول</small></div></button>
+      <button class="tile c-green" onclick="openTool('ids')"><span class="ico">🪪</span><div><b>ابزار شناسه</b><small>راهنمای آیدی و لینک</small></div></button>
+      <button class="tile c-blue" onclick="openTool('speech')"><span class="ico">🔊</span><div><b>تبدیل متن به صدا</b><small>ویژه پریمیوم</small></div></button>
+      <button class="tile c-purple" onclick="openTool('imagegen')"><span class="ico">🎨</span><div><b>ساخت تصویر</b><small>ویژه پریمیوم</small></div></button>
+    </div>
+    <div class="section-title">👑 اشتراک ایران بات</div>
+    <div class="premium">
+      <div class="row"><b>ایران بات پریمیوم</b><span class="pill">دائمی</span></div>
+      <div class="price" style="color:white;margin-top:10px">۵,۰۰۰ تومان</div>
+      <div style="font-size:12px;opacity:.9;margin-top:5px">یک‌بار پرداخت؛ دسترسی دائمی به امکانات پریمیوم</div>
+      <button class="action" onclick="buyPremium()">خرید اشتراک دائمی 👑</button>
+    </div>
+    <div class="notice">پرداخت از طریق کیف پول بله انجام می‌شود. اشتراک فقط پس از تأیید پرداخت موفق در سرور فعال خواهد شد.</div>
+    <div class="section-title">💬 پشتیبانی</div>
+    <div class="card"><div class="muted">برای پیشنهاد قابلیت یا گزارش مشکل، از بخش پشتیبانی ربات پیام بده.</div><button class="action secondary" onclick="sendBot('support')">رفتن به پشتیبانی ربات</button></div>
+  </section>
+
+  <section id="tools" class="hide">
+    <div class="row"><button class="back" onclick="goHome()">← بازگشت</button><b id="toolTitle">ابزار</b></div>
+    <div id="font" class="tool card">
+      <b>🔤 فونت و استایل متن</b><textarea id="fontText" placeholder="متنت رو بنویس..."></textarea>
+      <div class="grid" style="margin-top:8px">
+        <button class="action c-blue" onclick="fontStyle('bold')">پررنگ</button>
+        <button class="action c-purple" onclick="fontStyle('mono')">تک‌فاصله</button>
+      </div>
+      <div class="preview" id="fontOut">پیش‌نمایش متن</div><button class="action" onclick="copyText('fontOut')">کپی متن</button>
+      <p class="notice">این نسخه سبک‌های متنی ساده را اعمال می‌کند؛ تبدیل کامل شکل حروف فارسی به فونت‌های تصویری در نسخه بعدی اضافه می‌شود.</p>
+    </div>
+    <div id="qr" class="tool card">
+      <b>🔳 ساخت QR Code</b><input class="input" id="qrText" placeholder="متن یا نشانی اینترنتی">
+      <button class="action" onclick="makeQR()">ساخت QR</button><div id="qrOut" style="display:grid;place-items:center;margin-top:15px"></div>
+    </div>
+    <div id="bot" class="tool card">
+      <b>🤖 ساخت ربات</b><p class="muted">ابزار ساخت ربات در سطح پریمیوم قرار دارد و بخش ساخت خودکار آن در این نسخه هنوز فعال نشده است.</p><button class="action" onclick="requirePremium()">بررسی اشتراک پریمیوم</button>
+    </div>
+    <div id="braille" class="tool card">
+      <b>⠿ تبدیل تصویر به بریل</b><p class="muted">تصویر را انتخاب کن؛ خروجی به شکل نویسه‌های بریل ساخته می‌شود.</p>
+      <input class="input" type="file" id="brailleFile" accept="image/*"><label class="muted">عرض خروجی: <span id="bw">48</span> خانه</label><input type="range" min="16" max="100" value="48" id="brailleWidth" class="input" oninput="bw.textContent=this.value">
+      <button class="action" onclick="convertBraille()">تبدیل تصویر</button><div class="preview" id="brailleOut" style="font-family:monospace;line-height:1.25;direction:ltr"></div><button class="action secondary" onclick="copyText('brailleOut')">کپی بریل</button>
+    </div>
+    <div id="editor" class="tool card">
+      <b>🖼️ ویرایشگر تصویر</b><input class="input" type="file" id="editFile" accept="image/*">
+      <input class="input" id="overlayText" placeholder="متن دلخواه روی تصویر">
+      <button class="action" onclick="editImage()">نمایش تصویر</button><canvas id="editCanvas"></canvas><button class="action secondary" onclick="downloadCanvas()">ذخیره تصویر</button>
+    </div>
+    <div id="table" class="tool card">
+      <b>📊 جدول‌ساز ساده</b><label class="muted">تعداد ستون</label><input class="input" type="number" id="cols" value="3" min="1" max="8"><label class="muted">تعداد ردیف</label><input class="input" type="number" id="rows" value="3" min="1" max="15"><button class="action" onclick="makeTable()">ساخت جدول</button><textarea id="tableOut" placeholder="خروجی جدول..." style="min-height:150px"></textarea><button class="action secondary" onclick="copyValue('tableOut')">کپی جدول</button>
+    </div>
+    <div id="ids" class="tool card"><b>🪪 ابزار شناسه</b><p class="muted">برای دریافت شناسه معتبر کاربران یا تبدیل شناسه به لینک، از امکانات رسمی بله و اطلاعاتی که خود کاربر در اختیار دارد استفاده کن.</p><input class="input" id="idValue" placeholder="شناسه عددی یا نام کاربری"><button class="action" onclick="idHelper()">ساخت لینک برای شناسه عددی</button><div id="idOut" class="preview"></div></div>
+    <div id="speech" class="tool card"><b>🔊 تبدیل متن به گفتار</b><p class="muted">این قابلیت در طرح پریمیوم قرار دارد. موتور گفتار دستگاه برای نمونهٔ آزمایشی استفاده می‌شود.</p><textarea id="speechText" placeholder="متن برای خواندن..."></textarea><button class="action" onclick="speakText()">بررسی اشتراک و خواندن متن</button></div>
+    <div id="imagegen" class="tool card"><b>🎨 ساخت تصویر</b><p class="muted">ساخت تصویر در فهرست قابلیت‌های پریمیوم قرار دارد و در این نسخه هنوز موتور تولید تصویر متصل نشده است.</p><button class="action" onclick="requirePremium()">بررسی اشتراک پریمیوم</button></div>
+  </section>
+  <section id="account" class="hide">
+    <button class="back" onclick="goHome()">← بازگشت</button><div class="card"><h3>👤 حساب کاربری</h3><div id="accountInfo" class="muted">برای مشاهده وضعیت، مینی‌اپ را از داخل بله باز کن.</div><button class="action" onclick="refreshMe()">به‌روزرسانی حساب</button></div>
+  </section>
+</div>
+<nav class="footer"><button onclick="goHome()"><span>🏠</span>خانه</button><button onclick="showAccount()"><span>👤</span>حساب</button><button onclick="buyPremium()"><span>👑</span>پریمیوم</button><button onclick="sendBot('support')"><span>💬</span>پشتیبانی</button></nav>
+<script>
+// Keep every inline button handler explicitly available on window.
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const bale = window.Bale && window.Bale.WebApp ? window.Bale.WebApp : null;
+  window.iranMe = { premium: false, user: null };
+  const me = window.iranMe;
+  if (bale) { try { if (typeof bale.ready === 'function') bale.ready(); if (typeof bale.expand === 'function') bale.expand(); } catch (_) {} }
+  function apiHeaders(){ return {'Content-Type':'application/json','X-Bale-Init-Data':(bale && bale.initData) || ''}; }
+  window.goHome = function(){ $('home').classList.remove('hide'); $('tools').classList.add('hide'); $('account').classList.add('hide'); try { if (bale && bale.BackButton) bale.BackButton.hide(); } catch (_) {} };
+  window.openTool = function(id){
+    const target = $(id); if (!target) { alert('این ابزار پیدا نشد.'); return; }
+    $('home').classList.add('hide'); $('account').classList.add('hide'); $('tools').classList.remove('hide');
+    document.querySelectorAll('.tool').forEach(x=>x.classList.remove('active')); target.classList.add('active');
+    $('toolTitle').textContent = target.querySelector('b')?.textContent || 'ابزار';
+    try { if (bale && bale.BackButton) { bale.BackButton.show(); if (typeof bale.BackButton.onClick === 'function') bale.BackButton.onClick(window.goHome); } } catch (_) {}
+  };
+  window.showAccount = function(){ $('home').classList.add('hide'); $('tools').classList.add('hide'); $('account').classList.remove('hide'); window.refreshMe(); };
+  window.sendBot = function(action){ if (bale && typeof bale.sendData === 'function') bale.sendData(JSON.stringify({action})); else alert('این گزینه را از داخل گفتگوی ربات ایران بات باز کن.'); };
+  window.refreshMe = async function(){
+    try { const r=await fetch('/api/me',{headers:apiHeaders()}); const d=await r.json(); if(!r.ok) throw Error(d.error||'خطا');
+      Object.assign(me,d); $('plan').textContent=me.premium?'پریمیوم دائمی':'رایگان';
+      if ($('accountInfo')) $('accountInfo').textContent=(me.user?.first_name||'کاربر')+' — '+(me.premium?'اشتراک پریمیوم دائمی فعال است 👑':'اشتراک رایگان');
+    } catch(e) { if ($('accountInfo')) $('accountInfo').textContent='برای شناسایی حساب، مینی‌اپ را از داخل بله باز کن.'; }
+  };
+  window.buyPremium = async function(){
+    try { const r=await fetch('/api/create-invoice',{method:'POST',headers:apiHeaders(),body:JSON.stringify({product:'premium_lifetime'})}); const d=await r.json();
+      if(!r.ok) throw Error(d.error||'ساخت صورتحساب ناموفق بود');
+      if(!bale || typeof bale.openInvoice !== 'function') throw Error('پرداخت فقط داخل مینی‌اپ بله در دسترس است.');
+      bale.openInvoice(d.invoice,async result=>{ if(result?.status==='paid'){await window.refreshMe();alert('پرداخت ثبت شد. وضعیت اشتراک را بررسی کن.');} else if(result?.status==='failed') alert('پرداخت ناموفق بود.'); else if(result?.status==='pending') alert('پرداخت در حال بررسی است.'); });
+    } catch(e){ alert(e.message); }
+  };
+  window.requirePremium = function(){ if(me.premium) alert('اشتراک پریمیوم شما فعال است.'); else if(confirm('این قابلیت مخصوص پریمیوم است. خرید اشتراک دائمی با مبلغ ۵,۰۰۰ تومان؟')) window.buyPremium(); };
+  window.fontStyle = function(mode){ const s=$('fontText').value; let out=s;
+    if(mode==='bold') out=s.replace(/[A-Za-z0-9]/g,c=>{const n=c.charCodeAt(0);if(n>=65&&n<=90)return String.fromCodePoint(0x1D400+n-65);if(n>=97&&n<=122)return String.fromCodePoint(0x1D41A+n-97);if(n>=48&&n<=57)return String.fromCodePoint(0x1D7CE+n-48);return c;});
+    if(mode==='mono') out=s.replace(/[A-Za-z0-9]/g,c=>{const n=c.charCodeAt(0);if(n>=65&&n<=90)return String.fromCodePoint(0x1D670+n-65);if(n>=97&&n<=122)return String.fromCodePoint(0x1D68A+n-97);if(n>=48&&n<=57)return String.fromCodePoint(0x1D7F6+n-48);return c;}); $('fontOut').textContent=out;
+  };
+  window.copyText = async function(id){ try { await navigator.clipboard.writeText($(id).textContent); alert('کپی شد!'); } catch(e) { alert('کپی خودکار در این مرورگر در دسترس نیست.'); } };
+  window.copyValue = async function(id){ try { await navigator.clipboard.writeText($(id).value); alert('کپی شد!'); } catch(e) { alert('کپی خودکار در این مرورگر در دسترس نیست.'); } };
+  window.makeQR = function(){ const t=$('qrText').value.trim(),o=$('qrOut'); o.innerHTML=''; if(!t)return alert('اول متن یا لینک را بنویس.'); if(!window.QRCode)return alert('کتابخانه QR بارگذاری نشد؛ اتصال اینترنت را بررسی کن.'); new window.QRCode(o,{text:t,width:220,height:220,colorDark:'#10251b',colorLight:'#ffffff',correctLevel:window.QRCode.CorrectLevel.H}); };
+  window.convertBraille = function(){ const f=$('brailleFile').files[0]; if(!f)return alert('یک تصویر انتخاب کن.'); const img=new Image(),url=URL.createObjectURL(f); img.onload=()=>{try{const w=+$('brailleWidth').value,h=Math.max(1,Math.round(w*img.height/img.width)),c=document.createElement('canvas'),ctx=c.getContext('2d');c.width=w*2;c.height=h*4;ctx.drawImage(img,0,0,c.width,c.height);const d=ctx.getImageData(0,0,c.width,c.height).data,map=[[0,3],[1,4],[2,5],[6,7]];let out='';for(let y=0;y<h;y++){let line='';for(let x=0;x<w;x++){let bits=0;for(let dy=0;dy<4;dy++)for(let dx=0;dx<2;dx++){const q=((y*4+dy)*c.width+(x*2+dx))*4,lum=.299*d[q]+.587*d[q+1]+.114*d[q+2];if(lum<128)bits|=1<<map[dy][dx];}line+=String.fromCodePoint(0x2800+bits);}out+=line+'\n';}$('brailleOut').textContent=out;}catch(e){alert('تبدیل تصویر انجام نشد: '+e.message);}finally{URL.revokeObjectURL(url);}}; img.onerror=()=>{URL.revokeObjectURL(url);alert('خواندن تصویر ناموفق بود.');}; img.src=url; };
+  let editImg=null;
+  window.editImage = function(){const f=$('editFile').files[0];if(!f)return alert('یک تصویر انتخاب کن.');const im=new Image(),url=URL.createObjectURL(f);im.onload=()=>{editImg=im;window.drawEdit();URL.revokeObjectURL(url);};im.onerror=()=>{URL.revokeObjectURL(url);alert('خواندن تصویر ناموفق بود.');};im.src=url;};
+  window.drawEdit = function(){if(!editImg)return;const c=$('editCanvas'),ctx=c.getContext('2d'),scale=Math.min(1,900/editImg.width);c.width=Math.round(editImg.width*scale);c.height=Math.round(editImg.height*scale);ctx.drawImage(editImg,0,0,c.width,c.height);const t=$('overlayText').value;if(t){ctx.font='bold 28px Tahoma';ctx.textAlign='center';ctx.direction='rtl';ctx.lineWidth=4;ctx.strokeStyle='#000';ctx.fillStyle='#fff';ctx.strokeText(t,c.width/2,c.height-25);ctx.fillText(t,c.width/2,c.height-25);}};
+  window.downloadCanvas = function(){if(!editImg)return alert('اول تصویر را انتخاب و نمایش بده.');window.drawEdit();const a=document.createElement('a');a.download='iranbot-image.png';a.href=$('editCanvas').toDataURL('image/png');a.click();};
+  window.makeTable = function(){const r=Math.min(15,Math.max(1,Number($('rows').value)||3)),c=Math.min(8,Math.max(1,Number($('cols').value)||3)),out=[];for(let y=0;y<r;y++){const a=[];for(let x=0;x<c;x++)a.push(y===0?'عنوان '+(x+1):'ردیف '+y+' - '+(x+1));out.push(a.join(' | '));}$('tableOut').value=out.join('\n');};
+  window.idHelper = function(){const v=$('idValue').value.trim();$('idOut').textContent=/^\d+$/.test(v)?'شناسه واردشده: '+v+'\nبرای تبدیل قطعی شناسه به نام کاربری، باید از API معتبر بله استفاده شود.':'برای ساخت لینک، یک شناسه عددی معتبر وارد کن.';};
+  window.speakText = function(){if(!me.premium)return window.requirePremium();const t=$('speechText').value;if(!t)return alert('متن را وارد کن.');if(!('speechSynthesis'in window))return alert('گفتار در این دستگاه پشتیبانی نمی‌شود.');const u=new SpeechSynthesisUtterance(t);u.lang='fa-IR';window.speechSynthesis.speak(u);};
+  const width=$('brailleWidth'); if(width) width.addEventListener('input',()=>{ $('bw').textContent=width.value; });
+  window.refreshMe();
+})();
+</script>
+</body></html>
